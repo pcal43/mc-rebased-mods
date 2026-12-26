@@ -82,9 +82,17 @@ def import_mod(args):
         or match is None
     ):
         raise ValueError("Use a CurseForge Minecraft mod project URL")
-    slug = checked_slug(match[1])
-    canonical = f"https://www.curseforge.com/minecraft/mc-mods/{slug}"
+    source_slug = checked_slug(match[1])
+    canonical = f"https://www.curseforge.com/minecraft/mc-mods/{source_slug}"
+    slug = source_slug if source_slug.startswith("rb-") else f"rb-{source_slug}"
     path = index_path(slug)
+    if slug != source_slug and not path.exists():
+        legacy_path = index_path(source_slug)
+        if (
+            legacy_path.is_file()
+            and read_properties(legacy_path).get("original.curseforge-url") == canonical
+        ):
+            slug, path = source_slug, legacy_path
     property_line("original.name", args.name)
     values = {
         "state": "imported",
@@ -122,10 +130,11 @@ def latest_release():
 def conversion_defaults(args):
     path = index_path(args.slug)
     properties = read_properties(path)
-    name = properties.get("original.name") or args.slug
+    fallback = args.slug.removeprefix("rb-").replace("_", "-")
+    name = properties.get("original.name") or fallback
     normalized = unicodedata.normalize("NFKD", name.casefold())
     ascii_name = normalized.encode("ascii", "ignore").decode("ascii")
-    suffix = re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-") or args.slug.replace("_", "-")
+    suffix = re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-") or fallback
     target, lookup_error = latest_release()
     return {
         "properties": properties,

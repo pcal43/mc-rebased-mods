@@ -17,9 +17,11 @@ the canonical project page for lookup.
    source can verify the name and canonical URL, report what is missing.
 2. Run `python3 tools/rebased.py record-import <canonical-url> --name <display-name>`.
    Include `--author`, `--mc-version`, and `--repo-url` only for verified values.
-   Give multiple authors in one comma-separated value. The command creates
-   `mods/<imported-slug>/mod.properties` with `state=imported` or reports an
-   existing record. Repeat imports preserve its current state and metadata.
+   Give multiple authors in one comma-separated value. New entries use the
+   CurseForge slug with an `rb-` prefix, so `costumes` becomes `rb-costumes`.
+   The command creates `mods/<imported-slug>/mod.properties` with
+   `state=imported` and keeps the original CurseForge URL. Repeat imports
+   preserve the existing entry's slug, state, and metadata.
 3. Report the imported slug and index path. If the source URL is unknown, tell the
    user that conversion needs `original.repo-url`. Cloning and loader migration
    belong to `rb-convert`.
