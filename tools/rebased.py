@@ -103,15 +103,25 @@ def import_mod(args):
         "original.repo-url": args.repo_url,
         "original.license": args.license,
     }
-    content = "".join(property_line(key, value) for key, value in values.items() if value)
+    additions = "".join(property_line(key, value) for key, value in values.items() if value)
     try:
-        atomic_write(path, content, replace=False)
-    except FileExistsError:
-        if read_properties(path).get("original.curseforge-url") != canonical:
-            raise ValueError(f"Index slug {slug} already belongs to another project") from None
-        status = "existing"
-    else:
+        atomic_write(path, additions, replace=False)
         status = "imported"
+    except FileExistsError:
+        existing = read_properties(path)
+        if existing.get("original.curseforge-url") != canonical:
+            raise ValueError(f"Index slug {slug} already belongs to another project") from None
+        missing = {
+            key: value for key, value in values.items()
+            if value and not existing.get(key)
+        }
+        if missing:
+            with path.open("a", encoding="utf-8") as entry:
+                for key, value in missing.items():
+                    entry.write(property_line(key, value))
+            status = "updated"
+        else:
+            status = "existing"
     return {
         "imported_slug": slug,
         "path": str(path),
