@@ -101,6 +101,7 @@ def import_mod(args):
         "original.author": args.author,
         "original.mc-version": args.mc_version,
         "original.repo-url": args.repo_url,
+        "original.license": args.license,
     }
     content = "".join(property_line(key, value) for key, value in values.items() if value)
     try:
@@ -138,7 +139,7 @@ def conversion_defaults(args):
     target, lookup_error = latest_release()
     return {
         "properties": properties,
-        "default_rebased_slug": properties.get("rebased.slug") or f"rb-{suffix}",
+        "default_rebased_slug": properties.get("id") or f"rb-{suffix}",
         "default_minecraft_target": target,
         "target_lookup_error": lookup_error,
     }
@@ -151,7 +152,7 @@ def validate_rebased_slug(imported_slug, rebased_slug):
         if path.parent.name == imported_slug:
             continue
         existing = safe_path("mods", path.parent.name, "mod.properties")
-        if read_properties(existing).get("rebased.slug") == rebased_slug:
+        if read_properties(existing).get("id") == rebased_slug:
             raise ValueError(f"{rebased_slug} is already assigned to {path.parent.name}")
 
 
@@ -260,7 +261,7 @@ def prepare_conversion(args):
     state["imported_slug"] = args.slug
 
     save_checkpoint(state_path, state)
-    update_properties(path, {"rebased.slug": args.rebased_slug, "state": "converting"})
+    update_properties(path, {"id": args.rebased_slug, "state": "converting"})
     return {
         "checkout": str(checkout),
         "checkpoint": str(state_path),
@@ -297,7 +298,7 @@ def main():
     importer = commands.add_parser("record-import", help="Record verified CurseForge metadata")
     importer.add_argument("url")
     importer.add_argument("--name", required=True)
-    for field in ("author", "mc-version", "repo-url"):
+    for field in ("author", "mc-version", "repo-url", "license"):
         importer.add_argument(f"--{field}")
     importer.set_defaults(handler=import_mod)
 

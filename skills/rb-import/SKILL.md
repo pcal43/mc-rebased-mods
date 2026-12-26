@@ -9,14 +9,17 @@ Work from the Rebased index root. Accept a CurseForge Minecraft mod URL and read
 the canonical project page. If the URL points to the files or relations tab, use
 the canonical project page for lookup.
 
-1. Verify the display name, credited authors, and public source repository from
-   the project's own metadata. Prefer the Source link. Use the newest release's
-   Minecraft version only if the file metadata identifies a single version
-   unambiguously. Leave unknown optional fields unset. When the public page is
-   unavailable, use the official API if a key is already configured. If neither
-   source can verify the name and canonical URL, report what is missing.
+1. Verify the display name, credited authors, public source repository, and
+   license from the project's own metadata. Prefer the Source link. Check the
+   linked repository's license when CurseForge doesn't specify one. Use the
+   newest release's Minecraft version only if the file metadata identifies a
+   single version unambiguously. Record a license only when its name or
+   identifier is verified. Leave unknown optional fields unset. When the public
+   page is unavailable, use the official API if a key is already configured. If
+   neither source can verify the name and canonical URL, report what is missing.
 2. Run `python3 tools/rebased.py record-import <canonical-url> --name <display-name>`.
-   Include `--author`, `--mc-version`, and `--repo-url` only for verified values.
+   Include `--author`, `--mc-version`, `--repo-url`, and `--license` only for
+   verified values.
    Give multiple authors in one comma-separated value. New entries use the
    CurseForge slug with an `rb-` prefix, so `costumes` becomes `rb-costumes`.
    The command creates `mods/<imported-slug>/mod.properties` with

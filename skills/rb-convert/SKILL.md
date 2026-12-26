@@ -12,7 +12,7 @@ Start in the Rebased index. Accept the imported slug, which identifies
 
 1. Run `python3 tools/rebased.py defaults <imported-slug>`. It reads the index,
    derives the default Rebased slug from `original.name` (or uses the saved
-   `rebased.slug`), and reads `latest.release` from Mojang's Java manifest.
+   `id`), and reads `latest.release` from Mojang's Java manifest.
    If the manifest is unavailable, ask for an exact release. If the source URL
    is missing, explain that the index entry needs `original.repo-url`.
 2. Prompt for both the Rebased slug and the Minecraft target. Show the defaults
