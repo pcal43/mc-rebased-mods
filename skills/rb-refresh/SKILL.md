@@ -13,9 +13,11 @@ For each entry:
 1. Read `original.curseforge-url`. If it is missing or invalid, record the slug
    and reason as a failure and continue to the next entry.
 2. Rerun the metadata discovery and verification steps from `rb-import` for
-   that URL. Check the current CurseForge project metadata for its display name,
-   credited authors, source repository, license, and newest release Minecraft
-   version when unambiguous. Only provide verified values.
+   that URL. Inspect Source, Issues, website, and relevant description links
+   when Source is absent or inconclusive. Follow links to their destinations
+   and use a repository URL only when its connection to the mod is clear. Check
+   the current project for display name, credited authors, license, and newest
+   release Minecraft version when unambiguous. Only provide verified values.
 3. Run `python3 tools/rebased.py record-import <canonical-url> --name
    <display-name>`, adding `--author`, `--mc-version`, `--repo-url`, and
    `--license` only for verified values. Use the existing entry's canonical

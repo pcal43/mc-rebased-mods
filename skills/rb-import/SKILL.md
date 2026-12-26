@@ -10,8 +10,12 @@ the canonical project page. If the URL points to the files or relations tab, use
 the canonical project page for lookup.
 
 1. Verify the display name, credited authors, public source repository, and
-   license from the project's own metadata. Prefer the Source link. Check the
-   linked repository's license when CurseForge doesn't specify one. Use the
+   license from the project's own metadata. Inspect the Source link first, then
+   Issues, website, and relevant links in the project description when Source
+   is absent or does not clearly identify the project repository. Follow these
+   links to their destination and use a repository URL only when its connection
+   to the mod is clear. Check the linked repository's license when CurseForge
+   doesn't specify one. Use the
    newest release's Minecraft version only if the file metadata identifies a
    single version unambiguously. Record a license only when its name or
    identifier is verified. Leave unknown optional fields unset. When the public
