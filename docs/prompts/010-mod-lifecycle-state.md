@@ -26,3 +26,10 @@ When asked what qualifies a mod for converted if the upstream project has no aut
   checkpoint without build evidence, and completion with each type of test
   evidence. This checks state transitions and evidence recording. The fixture
   does not run Minecraft.
+
+## Amendment — Separate project status
+
+The user defined `status` as separate from the lifecycle `state`. The lifecycle
+states remain `imported`, `converting`, and `converted`. Optional `status`
+records project disposition, and optional `comment` gives a one-line explanation.
+A blocked project can remain `state=converting` while its status is blocked.

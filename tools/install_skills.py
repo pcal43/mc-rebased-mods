@@ -20,9 +20,10 @@ def main():
         if (source / "SKILL.md").is_file()
     ]
     for source, target in links:
-        if (target.exists() or target.is_symlink()) and not (
-            target.is_symlink() and target.resolve() == source
-        ):
+        if target.is_symlink():
+            if target.resolve() != source:
+                target.unlink()
+        elif target.exists():
             raise SystemExit(f"An existing skill is installed at {target}")
 
     install_root.mkdir(parents=True, exist_ok=True)

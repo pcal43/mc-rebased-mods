@@ -69,7 +69,10 @@ a passing runtime smoke test on both Fabric and NeoForge. Include passing
 build and JAR results in `--build`, along with automated test results when
 available. Record both smoke results separately in `--runtime` when using
 the smoke-test path. Record `blocked` if a required check fails or cannot run.
-The mod stays at `state=converting`.
+The mod stays at `state=converting`. The lifecycle `state` tracks import and
+conversion progress. Optional `status` records project disposition such as
+`blocked`, and `comment` explains that status in one line. A blocked conversion
+can therefore have `state=converting` and `status=blocked`.
 
 On a rerun, inspect prior events and the current source before relying on previous
 verification. Recheck affected steps after source revisions, target changes,
