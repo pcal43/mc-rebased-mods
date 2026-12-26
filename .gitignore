@@ -1,0 +1,26 @@
+# Rebased checkouts and conversion checkpoints
+/.work/
+
+# Build outputs
+/.gradle/
+/build/
+/out/
+/classes/
+/bin/
+/run/
+__pycache__/
+
+# Editors
+*~
+*.launch
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+.classpath
+.project
+
+# macOS
+.DS_Store
