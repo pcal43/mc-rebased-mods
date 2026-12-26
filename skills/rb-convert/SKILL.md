@@ -8,28 +8,35 @@ description: Convert an indexed Rebased mod to current Minecraft on Fabric and N
 Start in the Rebased index. Accept the imported slug, which identifies
 `mods/<imported-slug>/mod.properties` and the local checkout.
 
-## Confirm inputs before writing
+## Start with defaults and proceed
 
 1. Run `python3 tools/rebased.py defaults <imported-slug>`. It reads the index,
    derives the default Rebased slug from `original.name` (or uses the saved
    `id`), and reads `latest.release` from Mojang's Java manifest.
-   If the manifest is unavailable, ask for an exact release. If the source URL
-   is missing, explain that the index entry needs `original.repo-url`.
-2. Prompt for both the Rebased slug and the Minecraft target. Show the defaults
-   when available and accept overrides. The Rebased slug is the distribution slug.
+   If the manifest is unavailable, use the most recent stable release you can
+   verify from Mojang's published version metadata. If no stable release can be
+   verified, report the concrete blocker and continue any independent analysis.
+   If the source URL is missing, explain that the index entry needs
+   `original.repo-url` and stop source-dependent work.
+2. Use the saved `id` or derived Rebased slug and latest release as defaults.
+   Proceed with both without asking for confirmation. The user may supply
+   overrides. The Rebased slug is the distribution slug.
    Preserve the upstream loader mod ID, registry IDs, and data namespaces. Verify
    the chosen release and compatible Fabric Loader, NeoForge, build plugins,
-   and Java from published metadata before proceeding. For an unsupported target,
-   explain the missing tool or loader and ask for another release. Follow the
-   user's preference for prerelease tooling if only prerelease support exists.
-3. After both inputs are confirmed, run
+   and Java from published metadata. Prefer stable tooling. Use prerelease
+   tooling when it is the only compatible path, and record that choice. If a
+   target dependency is unavailable, report the specific incompatibility and
+   continue any independent work rather than asking the user to pick a version.
+3. Run
    `python3 tools/rebased.py prepare <imported-slug> --rebased-slug <rb-slug> --target <release>`.
    It validates slug uniqueness, prepares or refreshes `.work/<imported-slug>/`,
    saves the checkpoint, and then stores the chosen slug and `state=converting`
    in the index. A successful preparation starts or resumes conversion, including
-   for a previously converted mod. If it reports a slug collision, ask for
-   another slug. Review any fetch or fast-forward limitation before using the
-   existing clone.
+   for a previously converted mod. On a slug collision, try a deterministic
+   suffix such as `-rebased`, then `-rebased-2` until the helper accepts a unique
+   slug, and record the selected ID. Inspect fetch or fast-forward limitations
+   and continue from the local checkout when safe. Ask only when resolving an
+   ambiguity would risk overwriting user work or requires a product decision.
 
 ## Port and verify
 
@@ -39,8 +46,9 @@ Start in the Rebased index. Accept the imported slug, which identifies
   identifiers, and persisted data formats. If the local clone contains work for
   a different target, explain the mismatch before retargeting that work.
 - Use `~/dev/mc-mob-filter` as the reference for the `common`, `fabric`, and
-  `neoforge` modules. If that checkout is unavailable, ask for the reference
-  checkout. Apply `mc-cleanup`'s layout guidance and `mc-update`'s target-version
+  `neoforge` modules when available. If it is unavailable, follow the layout
+  guidance in the installed `mc-cleanup` skill and published target-version
+  documentation. Apply `mc-update`'s target-version
   compatibility and verification guidance. Adapt these conventions directly to
   the confirmed target. Old Forge projects may lack both modern loaders at the
   source version. Keep shared code and resources in common and bundle them in
@@ -51,6 +59,11 @@ Start in the Rebased index. Accept the imported slug, which identifies
   formats against target-version sources and documentation. Preserve original
   gameplay, identities, data, assets, and attribution where feasible. Record
   behavior that could not be preserved or verified.
+- Make reasonable technical choices and keep moving through reversible local
+  implementation steps without asking for approval at each stage. If one path
+  is blocked, investigate a practical alternative and continue independent work.
+  Ask only for an essential product decision that cannot be inferred safely, or
+  when continuing could overwrite user work or cause an external side effect.
 - Build both loader JARs, run existing tests, inspect the JARs for correct
   loader metadata and shared content, and run feasible smoke or gameplay tests
   in disposable worlds. Use the project's ordinary build tasks. Inspect the
